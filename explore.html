@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khám phá — Foodie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Foodie</a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="index.html#bookSection" class="nav-link">Thực đơn</a>
+        <a href="index.html#about" class="nav-link">Thông tin</a>
+        <a href="explore.html" class="nav-link active">Khám phá</a>
+      </nav>
+      <button type="button" id="favJumpBtn" class="fav-toggle" aria-label="Món ăn yêu thích">
+        <i class="fa-regular fa-heart heart-char" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container explore-main">
+    <section class="explore-toolbar" aria-label="Tìm kiếm và lọc món ăn">
+      <div class="explore-controls">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="searchInput"
+            class="explore-search"
+            placeholder="Tìm theo tên món ăn (vd: Phở bò, Ramen, Tiramisu)..."
+            aria-label="Tìm theo tên món ăn"
+          />
+        </div>
+        <div class="custom-sort" id="sortSelect">
+          <button type="button" class="explore-sort" id="sortTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="sortLabel">Sắp xếp: Mặc định</span>
+            <span class="sort-chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="sort-menu" id="sortMenu" role="listbox" hidden>
+            <li class="sort-option active" role="option" data-value="default" aria-selected="true">Sắp xếp: Mặc định</li>
+            <li class="sort-option" role="option" data-value="name-asc" aria-selected="false">Tên (A → Z)</li>
+            <li class="sort-option" role="option" data-value="time-asc" aria-selected="false">Thời gian (nhanh nhất)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="categoryFilters" class="category-filters" role="group" aria-label="Danh mục món ăn"></div>
+
+      <div class="ing-filter-bar">
+        <div class="ing-filter-head">
+          <button type="button" id="toggleIngBtn" class="ing-toggle-btn" aria-expanded="false">
+            Chọn nguyên liệu có sẵn <span aria-hidden="true">▾</span>
+          </button>
+          <button type="button" id="clearIngBtn" class="clear-ing-btn" hidden>Bỏ chọn tất cả</button>
+        </div>
+        <div id="ingredientFilters" class="ingredient-filters" role="group" aria-label="Lọc theo nguyên liệu" hidden></div>
+      </div>
+    </section>
+
+    <section id="dishGrid" class="dish-grid" aria-live="polite"></section>
+  </main>
+
+  <footer id="about" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-logo">Foodie</span>
+          <p>Sách thực đơn &amp; công thức nấu ăn chọn lọc từ các nền ẩm thực đặc sắc, lưu món yêu thích trực tiếp trên trình duyệt.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Điều hướng</h3>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="index.html#bookSection">Sách thực đơn</a></li>
+            <li><a href="explore.html">Khám phá</a></li>
+            <li><a href="#about">Thông tin</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Thông tin</h3>
+          <ul>
+            <li><strong>Họ tên:</strong> Nguyễn Hoàng Anh</li>
+            <li><strong>MSSV:</strong> 241A010633</li>
+            <li><strong>Trường:</strong> Đại học Văn Hiến</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/whqnanh" target="_blank" rel="noopener">github.com/whqnanh</a></li>
+            <li><strong>Gmail:</strong> <a href="mailto:nghoanganh559@gmail.com">nghoanganh559@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Foodie — Thiết kế &amp; lập trình bởi Nguyễn Hoàng Anh</span>
+        <span>HTML5 • CSS3 • Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="favDialog" class="recipe-dialog" aria-labelledby="favDialogTitle">
+    <article class="dialog-card">
+      <button type="button" id="closeFavDialogBtn" class="close-btn" aria-label="Đóng">✕</button>
+      <div class="dialog-body">
+        <h2 id="favDialogTitle">Món ăn yêu thích</h2>
+        <div id="favList" class="menu-list" style="margin-top: 14px;"></div>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
